@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>FitZone Gym | Premium Fitness Training</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Open Sans', sans-serif;
+  background: #f8f9fa;
+  color: #2c3e50;
+  line-height: 1.6;
+}
+
+/* Header */
+header {
+  background: #ffffff;
+  box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.header-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 32px;
+  font-weight: 800;
+  color: #e74c3c;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.logo span {
+  color: #2c3e50;
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: #2c3e50;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+  transition: color 0.3s;
+  position: relative;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background: #e74c3c;
+  transition: width 0.3s;
+}
+
+.nav-links a:hover {
+  color: #e74c3c;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+.cta-button {
+  background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+  color: white;
+  padding: 12px 30px;
+  border: none;
+  border-radius: 30px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.cta-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 20px rgba(231, 76, 60, 0.4);
+}
+
+/* Hero Section */
+.hero {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 120px 20px;
+  text-align: center;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="1" fill="white" opacity="0.1"/></svg>') repeat;
+}
+
+.hero-content {
+  max-width: 800px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.hero h1 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 64px;
+  font-weight: 800;
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+
+.hero p {
+  font-size: 20px;
+  margin-bottom: 40px;
+  opacity: 0.95;
+  line-height: 1.8;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  background: #ffffff;
+  color: #667eea;
+  padding: 18px 40px;
+  border: none;
+  border-radius: 30px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-size: 16px;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(255, 255, 255, 0.3);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: #ffffff;
+  padding: 18px 40px;
+  border: 2px solid #ffffff;
+  border-radius: 30px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-size: 16px;
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-3px);
+}
+
+/* Features Section */
+.features {
+  padding: 100px 20px;
+  background: #ffffff;
+}
+
+.features-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 42px;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 60px;
+  color: #2c3e50;
+}
+
+.section-title span {
+  color: #e74c3c;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 40px;
+}
+
+.feature-card {
+  background: #f8f9fa;
+  padding: 40px;
+  border-radius: 15px;
+  text-align: center;
+  transition: all 0.3s;
+  border: 2px solid transparent;
+}
+
+.feature-card:hover {
+  border-color: #e74c3c;
+  transform: translateY(-10px);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+  background: #ffffff;
+}
+
+.feature-icon {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  margin: 0 auto 20px;
+}
+
+.feature-card h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 15px;
+  color: #2c3e50;
+}
+
+.feature-card p {
+  color: #7f8c8d;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* Services Section */
+.services {
+  padding: 100px 20px;
+  background: #f8f9fa;
+}
+
+.services-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 40px;
+}
+
+.service-card {
+  background: #ffffff;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+  transition: all 0.3s;
+}
+
+.service-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+.service-image {
+  width: 100%;
+  height: 250px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 80px;
+}
+
+.service-content {
+  padding: 30px;
+}
+
+.service-content h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 15px;
+  color: #2c3e50;
+}
+
+.service-content p {
+  color: #7f8c8d;
+  margin-bottom: 20px;
+  line-height: 1.8;
+}
+
+.service-features {
+  list-style: none;
+  margin-bottom: 25px;
+}
+
+.service-features li {
+  color: #2c3e50;
+  margin-bottom: 10px;
+  padding-left: 25px;
+  position: relative;
+}
+
+.service-features li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: #27ae60;
+  font-weight: bold;
+}
+
+.service-price {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 32px;
+  font-weight: 800;
+  color: #e74c3c;
+  margin-bottom: 20px;
+}
+
+/* Trainers Section */
+.trainers {
+  padding: 100px 20px;
+  background: #ffffff;
+}
+
+.trainers-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.trainers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 40px;
+}
+
+.trainer-card {
+  background: #f8f9fa;
+  border-radius: 15px;
+  overflow: hidden;
+  text-align: center;
+  transition: all 0.3s;
+  border: 2px solid transparent;
+}
+
+.trainer-card:hover {
+  border-color: #e74c3c;
+  transform: translateY(-10px);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+}
+
+.trainer-image {
+  width: 100%;
+  height: 300px;
+  background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 100px;
+}
+
+.trainer-info {
+  padding: 30px;
+}
+
+.trainer-info h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: #2c3e50;
+}
+
+.trainer-info p {
+  color: #e74c3c;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.trainer-info .specialty {
+  color: #7f8c8d;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* Pricing Section */
+.pricing {
+  padding: 100px 20px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.pricing-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 40px;
+}
+
+.pricing-card {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 15px;
+  padding: 40px;
+  text-align: center;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.3s;
+}
+
+.pricing-card:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: translateY(-10px);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.pricing-card.featured {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: #ffffff;
+  transform: scale(1.05);
+}
+
+.pricing-card.featured:hover {
+  transform: scale(1.08) translateY(-10px);
+}
+
+.pricing-plan {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.pricing-price {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 48px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.pricing-period {
+  opacity: 0.8;
+  margin-bottom: 30px;
+}
+
+.pricing-features {
+  list-style: none;
+  margin-bottom: 30px;
+  text-align: left;
+}
+
+.pricing-features li {
+  margin-bottom: 15px;
+  padding-left: 25px;
+  position: relative;
+}
+
+.pricing-features li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  font-weight: bold;
+}
+
+/* Footer */
+footer {
+  background: #2c3e50;
+  color: white;
+  padding: 60px 20px 30px;
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+.footer-section h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: #e74c3c;
+}
+
+.footer-section p,
+.footer-section a {
+  color: #ecf0f1;
+  text-decoration: none;
+  font-size: 15px;
+  line-height: 2;
+  display: block;
+  transition: color 0.3s;
+}
+
+.footer-section a:hover {
+  color: #e74c3c;
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: 30px;
+  border-top: 1px solid #34495e;
+  color: #95a5a6;
+  font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .header-content {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+
+  .hero h1 {
+    font-size: 36px;
+  }
+
+  .hero p {
+    font-size: 18px;
+  }
+
+  .section-title {
+    font-size: 32px;
+  }
+
+  .features-grid,
+  .services-grid,
+  .trainers-grid,
+  .pricing-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pricing-card.featured {
+    transform: scale(1);
+  }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-content">
+    <div class="logo">🏋️ <span>FitZone</span></div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#trainers">Trainers</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a href="#pricing" class="cta-button">Join Now</a>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <h1>Transform Your Body, Transform Your Life</h1>
+    <p>Join India's premier fitness center with state-of-the-art equipment, expert trainers, and a supportive community dedicated to your success.</p>
+    <div class="hero-buttons">
+      <a href="#pricing" class="btn-primary">Start Your Journey</a>
+      <button class="btn-secondary">Take a Tour</button>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="features-container">
+    <h2 class="section-title">Why Choose <span>FitZone</span></h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">💪</div>
+        <h3>Modern Equipment</h3>
+        <p>Latest fitness machines and free weights from top brands. Everything you need for a complete workout.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">👨‍🏫</div>
+        <h3>Expert Trainers</h3>
+        <p>Certified professionals with years of experience. Get personalized guidance and motivation.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🏃</div>
+        <h3>Group Classes</h3>
+        <p>Join exciting group fitness classes including Zumba, Yoga, Pilates, and more. Fun and effective!</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📱</div>
+        <h3>Fitness App</h3>
+        <p>Track your workouts, set goals, and access virtual training sessions through our mobile app.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🕐</div>
+        <h3>Flexible Hours</h3>
+        <p>Open 24/7 for your convenience. Work out whenever it fits your schedule.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🏆</div>
+        <h3>Results Guaranteed</h3>
+        <p>Proven programs designed to help you achieve your fitness goals faster and more effectively.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="services-container">
+    <h2 class="section-title">Our <span>Services</span></h2>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-image">🏋️</div>
+        <div class="service-content">
+          <h3>Strength Training</h3>
+          <p>Build muscle mass and increase strength with our comprehensive weight training programs.</p>
+          <ul class="service-features">
+            <li>Personalized workout plans</li>
+            <li>Progressive overload training</li>
+            <li>Form correction sessions</li>
+            <li>Nutrition guidance</li>
+          </ul>
+          <div class="service-price">₹2,999/mo</div>
+          <button class="btn-primary" style="width: 100%;">Learn More</button>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-image">🏃</div>
+        <div class="service-content">
+          <h3>Cardio Training</h3>
+          <p>Improve cardiovascular health and burn calories with our advanced cardio equipment and programs.</p>
+          <ul class="service-features">
+            <li>Treadmill & elliptical training</li>
+            <li>HIIT workout sessions</li>
+            <li>Heart rate monitoring</li>
+            <li>Calorie tracking</li>
+          </ul>
+          <div class="service-price">₹2,499/mo</div>
+          <button class="btn-primary" style="width: 100%;">Learn More</button>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-image">🧘</div>
+        <div class="service-content">
+          <h3>Flexibility & Recovery</h3>
+          <p>Enhance flexibility, reduce injury risk, and improve recovery with our specialized programs.</p>
+          <ul class="service-features">
+            <li>Yoga classes</li>
+            <li>Stretching sessions</li>
+            <li>Massage therapy</li>
+            <li>Recovery protocols</li>
+          </ul>
+          <div class="service-price">₹1,999/mo</div>
+          <button class="btn-primary" style="width: 100%;">Learn More</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="trainers" id="trainers">
+  <div class="trainers-container">
+    <h2 class="section-title">Meet Our <span>Trainers</span></h2>
+    <div class="trainers-grid">
+      <div class="trainer-card">
+        <div class="trainer-image">👨</div>
+        <div class="trainer-info">
+          <h3>Arjun Patel</h3>
+          <p>Head Strength Coach</p>
+          <div class="specialty">15+ years experience in bodybuilding and powerlifting. IFBB certified trainer.</div>
+        </div>
+      </div>
+      <div class="trainer-card">
+        <div class="trainer-image">👩</div>
+        <div class="trainer-info">
+          <h3>Meera Singh</h3>
+          <p>Fitness & Nutrition Expert</p>
+          <div class="specialty">Specialized in weight loss and transformation. Certified nutritionist and personal trainer.</div>
+        </div>
+      </div>
+      <div class="trainer-card">
+        <div class="trainer-image">👨</div>
+        <div class="trainer-info">
+          <h3>Rohit Verma</h3>
+          <p>Cardio & HIIT Specialist</p>
+          <div class="specialty">Expert in high-intensity interval training and endurance sports. Marathon runner.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pricing" id="pricing">
+  <div class="pricing-container">
+    <h2 class="section-title" style="color: white;">Membership <span style="color: #ffd700;">Plans</span></h2>
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <div class="pricing-plan">Basic</div>
+        <div class="pricing-price">₹1,999</div>
+        <div class="pricing-period">per month</div>
+        <ul class="pricing-features">
+          <li>Access to all equipment</li>
+          <li>Locker facilities</li>
+          <li>Free Wi-Fi</li>
+          <li>Basic fitness assessment</li>
+        </ul>
+        <button class="btn-primary" style="width: 100%; background: white; color: #667eea;">Choose Plan</button>
+      </div>
+      <div class="pricing-card featured">
+        <div class="pricing-plan">Premium</div>
+        <div class="pricing-price">₹3,999</div>
+        <div class="pricing-period">per month</div>
+        <ul class="pricing-features">
+          <li>Everything in Basic</li>
+          <li>Unlimited group classes</li>
+          <li>Personal trainer sessions (4/month)</li>
+          <li>Nutrition consultation</li>
+          <li>Priority booking</li>
+        </ul>
+        <button class="btn-primary" style="width: 100%; background: white; color: #667eea;">Choose Plan</button>
+      </div>
+      <div class="pricing-card">
+        <div class="pricing-plan">Elite</div>
+        <div class="pricing-price">₹6,999</div>
+        <div class="pricing-period">per month</div>
+        <ul class="pricing-features">
+          <li>Everything in Premium</li>
+          <li>Unlimited personal training</li>
+          <li>Custom meal plans</li>
+          <li>24/7 access</li>
+          <li>Guest passes (2/month)</li>
+        </ul>
+        <button class="btn-primary" style="width: 100%; background: white; color: #667eea;">Choose Plan</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="footer-content">
+    <div class="footer-section">
+      <h3>FitZone Gym</h3>
+      <p>Your journey to a healthier, stronger you starts here. Join thousands of members achieving their fitness goals.</p>
+    </div>
+    <div class="footer-section">
+      <h3>Quick Links</h3>
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#trainers">Trainers</a>
+      <a href="#pricing">Pricing</a>
+    </div>
+    <div class="footer-section">
+      <h3>Contact</h3>
+      <p>📞 +91 XXXXXXXXXX</p>
+      <p>✉️ info@fitzonegym.in</p>
+      <p>📍 Bangalore, Karnataka</p>
+    </div>
+    <div class="footer-section">
+      <h3>Follow Us</h3>
+      <a href="#">Instagram</a>
+      <a href="#">Facebook</a>
+      <a href="#">YouTube</a>
+      <a href="#">Twitter</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 FitZone Gym. All rights reserved. | Get fit, stay fit.</p>
+  </div>
+</footer>
+
+</body>
+</html>
